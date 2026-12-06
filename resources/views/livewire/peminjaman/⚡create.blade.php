@@ -25,8 +25,8 @@ new #[Title('Form Peminjaman')] class extends Component
         $slotId = (int) request()->query('slot', 0);
         $this->tanggal = request()->query('tanggal', today()->toDateString());
 
-        $this->fasilitas = Fasilitas::find($fasilitasId);
-        $this->slotSesi = SlotSesi::find($slotId);
+        $this->fasilitas = Fasilitas::with('tarif')->find($fasilitasId);
+        $this->slotSesi = SlotSesi::with('tarif')->find($slotId);
 
         if (! $this->fasilitas || ! $this->slotSesi) {
             $this->redirectRoute('jadwal.index', navigate: true);
@@ -110,13 +110,17 @@ new #[Title('Form Peminjaman')] class extends Component
 
                             <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
                                 <div class="d-flex align-items-center gap-2 text-secondary">
-                                    <i class="bi bi-clock-history fs-5 text-primary"></i>
-                                    <span>{{ __('Sesi & Waktu') }}</span>
+                                    <i class="bi {{ $fasilitas->isTiketMasuk() ? 'bi-ticket-perforated' : 'bi-clock-history' }} fs-5 text-primary"></i>
+                                    <span>{{ $fasilitas->isTiketMasuk() ? __('Kategori Tiket') : __('Sesi & Waktu') }}</span>
                                 </div>
                                 <div class="fw-bold text-dark text-end">
                                     {{ $slotSesi->nama }}
                                     <div class="small text-secondary fw-normal">
-                                        ({{ substr($slotSesi->jam_mulai, 0, 5) }} - {{ substr($slotSesi->jam_selesai, 0, 5) }} WITA)
+                                        @if ($fasilitas->isTiketMasuk())
+                                            {{ $slotSesi->tarif?->keterangan ?? __('Tiket Masuk') }}
+                                        @else
+                                            ({{ $slotSesi->rentang_jam }} WITA)
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -140,7 +144,7 @@ new #[Title('Form Peminjaman')] class extends Component
                                     <span class="fw-bold text-dark">{{ __('Total Biaya Sewa') }}</span>
                                 </div>
                                 <div class="h4 fw-bold text-success mb-0">
-                                    Rp {{ number_format($fasilitas->tarif_per_sesi, 0, ',', '.') }}
+                                    Rp {{ number_format($fasilitas->nominalUntukSlot($slotSesi), 0, ',', '.') }}
                                 </div>
                             </div>
                         </div>

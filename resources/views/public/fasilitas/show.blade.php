@@ -131,12 +131,36 @@
                         </span>
 
                         <div class="mb-4">
-                            <span class="text-muted small d-block mb-1">{{ __('Biaya Sewa per Sesi') }}</span>
+                            @php($reguler = $fasilitas->tarifDasar())
+                            <span class="text-muted small d-block mb-1">
+                                {{ $reguler?->tipe === 'masuk' ? __('Tiket Masuk') : __('Biaya Sewa Reguler') }}
+                            </span>
                             <div class="display-6 fw-bold text-primary">
-                                Rp {{ number_format($fasilitas->tarif_per_sesi, 0, ',', '.') }}
+                                Rp {{ number_format($reguler?->nominal ?? 0, 0, ',', '.') }}
                             </div>
-                            <span class="text-secondary small">{{ __('Tarif standar sesuai peraturan daerah') }}</span>
+                            <span class="text-secondary small">
+                                {{ __('per :satuan', ['satuan' => $reguler?->satuan_label ?? 'sesi']) }}
+                            </span>
                         </div>
+
+                        @if ($fasilitas->tarif->isNotEmpty())
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-dark mb-2">{{ __('Rincian Tarif') }}</h6>
+                                <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
+                                    @foreach ($fasilitas->tarif as $baris)
+                                        <li class="d-flex justify-content-between gap-2 border-bottom border-secondary border-opacity-10 pb-2">
+                                            <span class="text-secondary">
+                                                {{ $baris->tipe_label }}
+                                                @if ($baris->keterangan)
+                                                    <span class="d-block text-muted" style="font-size: 0.75rem;">{{ $baris->keterangan }}</span>
+                                                @endif
+                                            </span>
+                                            <span class="fw-semibold text-dark text-end text-nowrap">{{ $baris->label }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
 
                         <ul class="list-unstyled d-flex flex-column gap-2.5 small text-secondary mb-4 pb-3 border-bottom">
                             <li class="d-flex align-items-center gap-2">

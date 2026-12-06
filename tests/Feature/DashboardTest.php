@@ -16,7 +16,7 @@ test('dashboard menampilkan ringkasan data sesuai peran', function () {
     $pengelola = User::factory()->pengelola()->create();
     $admin = User::factory()->admin()->create();
 
-    $fasilitas = Fasilitas::factory()->create(['tarif_per_sesi' => 150000]);
+    $fasilitas = Fasilitas::factory()->tarifReguler(150000)->create();
     $slot = SlotSesi::factory()->for($fasilitas)->pagi()->create();
 
     $peminjaman = app(BookingService::class)->create($pengguna, [

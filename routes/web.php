@@ -9,16 +9,16 @@ use App\Models\Fasilitas;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome', [
-    'fasilitas' => Fasilitas::aktif()->orderBy('nama')->get(),
+    'fasilitas' => Fasilitas::aktif()->with('tarif')->orderBy('nama')->get(),
 ]))->name('home');
 
 Route::get('/fasilitas', fn () => view('public.fasilitas.index', [
-    'fasilitas' => Fasilitas::aktif()->orderBy('nama')->get(),
+    'fasilitas' => Fasilitas::aktif()->with('tarif')->orderBy('nama')->get(),
 ]))->name('fasilitas.public');
 
 Route::get('/fasilitas/{fasilitas}', fn (Fasilitas $fasilitas) => view('public.fasilitas.show', [
-    'fasilitas' => $fasilitas,
-    'fasilitasLain' => Fasilitas::aktif()->where('id', '!=', $fasilitas->id)->inRandomOrder()->take(3)->get(),
+    'fasilitas' => $fasilitas->load('tarif'),
+    'fasilitasLain' => Fasilitas::aktif()->with('tarif')->where('id', '!=', $fasilitas->id)->inRandomOrder()->take(3)->get(),
 ]))->name('fasilitas.detail');
 
 Route::view('/panduan', 'public.panduan')->name('panduan');

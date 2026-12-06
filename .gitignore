@@ -25,3 +25,7 @@ yarn-error.log
 
 /app.db
 *.db
+
+# Hermes / omp agent scratch
+/.omp
+/.playwright-mcp

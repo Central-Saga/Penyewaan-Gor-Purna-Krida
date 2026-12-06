@@ -22,7 +22,7 @@ class DemoDataSeeder extends Seeder
             return;
         }
 
-        $fasilitasList = Fasilitas::query()->with('slotSesi')->orderBy('nama')->get();
+        $fasilitasList = Fasilitas::query()->with('slotSesi', 'tarif')->orderBy('nama')->get();
 
         if ($fasilitasList->isEmpty()) {
             return;
@@ -125,7 +125,7 @@ class DemoDataSeeder extends Seeder
 
                     $pembayaran = new Pembayaran([
                         'peminjaman_id' => $peminjaman->id,
-                        'nominal' => $fasilitas->tarif_per_sesi,
+                        'nominal' => $fasilitas->nominalUntukSlot($slot),
                         'metode' => $urutan % 2 === 0 ? 'transfer' : 'qris',
                         'status' => Pembayaran::TERVERIFIKASI,
                         'verified_at' => $diverifikasi,

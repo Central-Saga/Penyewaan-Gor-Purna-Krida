@@ -50,8 +50,10 @@ new #[Title('Revisi Pengajuan')] class extends Component
         }
 
         $slots = SlotSesi::query()
+            ->with('tarif')
             ->where('fasilitas_id', $this->peminjaman->fasilitas_id)
             ->orderBy('jam_mulai')
+            ->orderBy('id')
             ->get();
 
         $terisi = Peminjaman::query()
