@@ -50,6 +50,7 @@ new #[Title('Fasilitas')] class extends Component
     public function render()
     {
         $fasilitas = Fasilitas::query()
+            ->with('tarif')
             ->when($this->cari, fn ($q) => $q->where('nama', 'like', "%{$this->cari}%"))
             ->when($this->jenis !== '', fn ($q) => $q->where('jenis', $this->jenis))
             ->when($this->status !== '', fn ($q) => $q->where('status_aktif', $this->status === 'aktif'))
@@ -100,7 +101,7 @@ new #[Title('Fasilitas')] class extends Component
                     <th scope="col">{{ __('Nama') }}</th>
                     <th scope="col">{{ __('Jenis') }}</th>
                     <th scope="col">{{ __('Kapasitas') }}</th>
-                    <th scope="col">{{ __('Tarif/Sesi') }}</th>
+                    <th scope="col">{{ __('Tarif Dasar') }}</th>
                     <th scope="col">{{ __('Status') }}</th>
                     <th scope="col" class="text-end">{{ __('Aksi') }}</th>
                 </tr>
@@ -111,7 +112,15 @@ new #[Title('Fasilitas')] class extends Component
                         <td class="fw-semibold">{{ $fasilitas->nama }}</td>
                         <td>{{ ucfirst($fasilitas->jenis) }}</td>
                         <td>{{ $fasilitas->kapasitas }}</td>
-                        <td>Rp {{ number_format($fasilitas->tarif_per_sesi, 0, ',', '.') }}</td>
+                        <td>
+                            @php($reguler = $fasilitas->tarifDasar())
+                            @if ($reguler)
+                                Rp {{ number_format($reguler->nominal, 0, ',', '.') }}
+                                <span class="text-secondary small">/{{ $reguler->satuan_label }}</span>
+                            @else
+                                <span class="text-secondary small">{{ __('Belum diatur') }}</span>
+                            @endif
+                        </td>
                         <td><x-status-badge :status="$fasilitas->status_aktif ? 'aktif' : 'nonaktif'" /></td>
                         <td class="text-end">
                             <div class="d-inline-flex gap-2">

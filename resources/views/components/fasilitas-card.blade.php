@@ -39,10 +39,18 @@
 
         <div class="pt-3 border-top d-flex justify-content-between align-items-center mt-auto">
             <div>
-                <div class="text-muted small" style="font-size: 0.75rem;">Tarif Sewa</div>
+                @php($reguler = $fasilitas->tarifDasar())
+                <div class="text-muted small" style="font-size: 0.75rem;">
+                    {{ $fasilitas->isTiketMasuk() ? __('Tiket Masuk') : __('Tarif Sewa') }}
+                </div>
                 <div class="fw-bold text-primary fs-5 lh-1">
-                    Rp {{ number_format($fasilitas->tarif_per_sesi, 0, ',', '.') }}
-                    <span class="text-secondary fw-normal fs-6" style="font-size: 0.8rem;">/sesi</span>
+                    @if ($fasilitas->isTiketMasuk() && $fasilitas->tarif->count() > 1)
+                        Rp {{ number_format($fasilitas->tarif->min('nominal'), 0, ',', '.') }}–{{ number_format($fasilitas->tarif->max('nominal'), 0, ',', '.') }}
+                        <span class="text-secondary fw-normal fs-6" style="font-size: 0.8rem;">/orang</span>
+                    @else
+                        Rp {{ number_format($reguler?->nominal ?? 0, 0, ',', '.') }}
+                        <span class="text-secondary fw-normal fs-6" style="font-size: 0.8rem;">/{{ $reguler?->satuan_label ?? 'sesi' }}</span>
+                    @endif
                 </div>
             </div>
             @isset($action)

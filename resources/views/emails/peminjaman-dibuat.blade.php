@@ -28,7 +28,7 @@
         </tr>
         <tr>
             <td style="padding:8px 12px; color:#64748b;">Nominal</td>
-            <td style="padding:8px 12px; font-weight:bold;">Rp {{ number_format($peminjaman->fasilitas->tarif_per_sesi, 0, ',', '.') }}</td>
+            <td style="padding:8px 12px; font-weight:bold;">Rp {{ number_format($peminjaman->fasilitas->nominalUntukSlot($peminjaman->slotSesi), 0, ',', '.') }}</td>
         </tr>
     </table>
 

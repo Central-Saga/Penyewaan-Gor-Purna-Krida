@@ -28,7 +28,7 @@ class PaymentService
         $pembayaran = \DB::transaction(function () use ($peminjaman, $bukti, $metode, $aktor) {
             $pembayaran = Pembayaran::create([
                 'peminjaman_id' => $peminjaman->id,
-                'nominal' => $peminjaman->fasilitas->tarif_per_sesi,
+                'nominal' => $peminjaman->fasilitas->nominalUntukSlot($peminjaman->slotSesi),
                 'metode' => $metode,
                 'status' => Pembayaran::TERVERIFIKASI,
                 'verified_at' => now(),

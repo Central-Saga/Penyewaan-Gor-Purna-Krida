@@ -70,7 +70,7 @@ new #[Title('Pembayaran')] class extends Component
                         <dt class="col-5">{{ __('Tanggal') }}</dt>
                         <dd class="col-7">{{ $peminjaman->tanggal->translatedFormat('d M Y') }}</dd>
                         <dt class="col-5">{{ __('Nominal') }}</dt>
-                        <dd class="col-7 fw-bold fs-5">Rp {{ number_format($peminjaman->fasilitas->tarif_per_sesi, 0, ',', '.') }}</dd>
+                        <dd class="col-7 fw-bold fs-5">Rp {{ number_format($peminjaman->fasilitas->nominalUntukSlot($peminjaman->slotSesi), 0, ',', '.') }}</dd>
                         <dt class="col-5">{{ __('Status') }}</dt>
                         <dd class="col-7"><x-status-badge :status="$peminjaman->status" /></dd>
                     </dl>

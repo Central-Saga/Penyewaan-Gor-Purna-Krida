@@ -16,7 +16,7 @@ test('pengelola dan admin dapat mengakses data transaksi dan memfilter status', 
     $pengelola = User::factory()->pengelola()->create();
     $admin = User::factory()->admin()->create();
 
-    $fasilitas = Fasilitas::factory()->create(['tarif_per_sesi' => 100000]);
+    $fasilitas = Fasilitas::factory()->tarifReguler(100000)->create();
     $slot = SlotSesi::factory()->for($fasilitas)->pagi()->create();
 
     $peminjaman = app(BookingService::class)->create($pengguna, [
