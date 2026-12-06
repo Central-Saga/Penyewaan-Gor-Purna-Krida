@@ -113,11 +113,13 @@ class Fasilitas extends Model implements HasMedia
 
         $dasar = $this->tarifDasar();
 
+        // `??` sudah menangani $dasar null, jadi nullsafe `?->` di sini redundan
+        // dan ditolak PHPStan (nullsafe.neverNull).
         return sprintf(
             '%s (Rp %s / %s)',
             $this->nama,
-            number_format($dasar?->nominal ?? 0, 0, ',', '.'),
-            $dasar?->satuan_label ?? 'sesi',
+            number_format($dasar->nominal ?? 0, 0, ',', '.'),
+            $dasar->satuan_label ?? 'sesi',
         );
     }
 
